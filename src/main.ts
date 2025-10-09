@@ -1,4 +1,3 @@
-import "./style.css";
 import { bangs } from "./bangs";
 
 const DEFAULT_BANG = "brave" satisfies (typeof bangs)[number]["t"];
