@@ -49,16 +49,11 @@ function getRedirectUrl() {
     return;
   }
 
-  const searchUrl = selectedBang.u.replace("{{{s}}}", encodeURIComponent(original));
+  const searchUrl = selectedBang.u.replace(
+    "{{{s}}}",
+    encodeURIComponent(original).replace(/%2F/g, "/")
+  );
   return searchUrl;
-}
-
-function defaultPage() {
-  const app = document.querySelector<HTMLDivElement>("#app")!;
-  app.innerHTML = `
-  <h1>!BNG</h1>
-  <pre>https://bng.0xott.zip?q=%s</pre>
-`;
 }
 
 function main() {
@@ -68,7 +63,6 @@ function main() {
     window.location.replace(url);
     return;
   }
-  defaultPage();
 }
 
 main();
